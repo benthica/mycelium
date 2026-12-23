@@ -1,0 +1,52 @@
+mod main
+import token
+import swarm
+import mycelium_svg
+
+fn run_swarm() -> i64 uses [IO, FS.Write("./memory/*")] {
+    print("=== Mycelium v0.1 — Zero-Trust Capability-Market Swarm ===")
+    let reader: ReaderAgent = ReaderAgent { node_id: "reader-01" }
+    let planner: PlannerAgent = PlannerAgent { node_id: "planner-01" }
+    let approver: ApproverAgent = ApproverAgent { node_id: "approver-01" }
+    let genesis: str = "0000000000000000"
+
+    let b1: i64 = clamp_bounty(120)
+    let tok1: TaskToken = mint_token("T1", "SwarmRoot", "ReaderAgent", b1, genesis)
+    let sig1: str = dispatch_node(reader, "READ_CONTEXT")
+    let h1: str = complete_token(tok1, sig1, genesis)
+
+    let b2: i64 = clamp_bounty(240)
+    let tok2: TaskToken = mint_token("T2", "ReaderAgent", "PlannerAgent", b2, h1)
+    let sig2: str = dispatch_node(planner, "DRAFT_PLAN")
+    let h2: str = complete_token(tok2, sig2, h1)
+
+    let b3: i64 = clamp_bounty(300)
+    let quorum: fn(votes: i64) -> bool = make_quorum_gate(2)
+    assert(quorum(2))
+    let consensus: str = evaluate_consensus("EXEC", 0.50, 0.80)
+    assert_str_eq(consensus, "HUMAN_APPROVE")
+    let tok3: TaskToken = mint_token("T3", "PlannerAgent", "ApproverAgent", b3, h2)
+    let sig3: str = str_concat(dispatch_node(approver, "APPROVE_EXEC"), str_concat(":", consensus))
+    let h3: str = complete_token(tok3, sig3, h2)
+
+    let b4: i64 = clamp_bounty(100)
+    let tok4: TaskToken = mint_token("T4", "ApproverAgent", "SealedLedger", b4, h3)
+    let h4: str = complete_token(tok4, "ledger_commit_blake2b", h3)
+
+    let total_bounty: i64 = b1 + b2 + b3 + b4
+    let html: str = render_mycelium_html(h4, consensus, total_bounty, 4)
+    match fs_write("./memory/mycelium_map.html", html) {
+        Ok(_) => print("mycelium map saved: ./memory/mycelium_map.html"),
+        Err(e) => print(str_concat("write error: ", e)),
+    }
+    print(str_concat("swarm_complete: tasks=4 bounty=", str_concat(i64_to_str(total_bounty), str_concat(" consensus=", str_concat(consensus, str_concat(" tail=", str_slice(h4, 0, 16)))))))
+    return 0
+}
+
+pub fn main() -> i64 uses [IO, FS.Write("./memory/*")] {
+    let rc: i64 = run_swarm()
+    let live: i64 = rc_live()
+    print(str_concat("perceus_rc_live=", i64_to_str(live)))
+    assert(live == 0)
+    return rc
+}

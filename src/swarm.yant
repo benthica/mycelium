@@ -1,0 +1,81 @@
+mod swarm
+
+pub trait AgentNode {
+    fn handle_task(a: Self, task_kind: str) -> str
+}
+
+pub struct ReaderAgent {
+    node_id: str,
+}
+
+pub struct PlannerAgent {
+    node_id: str,
+}
+
+pub struct ApproverAgent {
+    node_id: str,
+}
+
+impl AgentNode for ReaderAgent {
+    fn handle_task(a: ReaderAgent, task_kind: str) -> str {
+        if str_eq(task_kind, "READ_CONTEXT") {
+            return str_concat(a.node_id, ":READ_OK:digest_verified")
+        }
+        return str_concat(a.node_id, ":DENY_CAPABILITY")
+    }
+}
+
+impl AgentNode for PlannerAgent {
+    fn handle_task(a: PlannerAgent, task_kind: str) -> str {
+        if str_eq(task_kind, "DRAFT_PLAN") {
+            return str_concat(a.node_id, ":PLAN_OK:steps_isolated")
+        }
+        return str_concat(a.node_id, ":DENY_CAPABILITY")
+    }
+}
+
+impl AgentNode for ApproverAgent {
+    fn handle_task(a: ApproverAgent, task_kind: str) -> str {
+        if str_eq(task_kind, "APPROVE_EXEC") {
+            return str_concat(a.node_id, ":APPROVE_OK:quorum_checked")
+        }
+        return str_concat(a.node_id, ":DENY_CAPABILITY")
+    }
+}
+
+pub fn dispatch_node[A: AgentNode](node: A, task_kind: str) -> str {
+    return node.handle_task(task_kind)
+}
+
+pub fn make_quorum_gate(min_votes: i64) -> fn(votes: i64) -> bool {
+    return fn(votes: i64) -> bool {
+        return votes >= min_votes
+    }
+}
+
+pub fn evaluate_consensus(raw_action: str, confidence: f64, threshold: f64) -> str {
+    let candidate: uncertain[str] = uncertain(raw_action, confidence)
+    return match settle(candidate, threshold) {
+        Some(v) => v,
+        None => "HUMAN_APPROVE",
+    }
+}
+
+pub fn test_swarm_dispatch() {
+    let reader: ReaderAgent = ReaderAgent { node_id: "node-reader" }
+    let planner: PlannerAgent = PlannerAgent { node_id: "node-planner" }
+    let approver: ApproverAgent = ApproverAgent { node_id: "node-approver" }
+
+    assert(str_contains(dispatch_node(reader, "READ_CONTEXT"), "READ_OK"))
+    assert(str_contains(dispatch_node(reader, "APPROVE_EXEC"), "DENY_CAPABILITY"))
+    assert(str_contains(dispatch_node(planner, "DRAFT_PLAN"), "PLAN_OK"))
+    assert(str_contains(dispatch_node(planner, "READ_CONTEXT"), "DENY_CAPABILITY"))
+    assert(str_contains(dispatch_node(approver, "APPROVE_EXEC"), "APPROVE_OK"))
+
+    let gate: fn(votes: i64) -> bool = make_quorum_gate(2)
+    assert(!gate(1))
+    assert(gate(2))
+
+    assert_str_eq(evaluate_consensus("EXEC", 0.50, 0.80), "HUMAN_APPROVE")
+    assert_str_eq(evaluate_consensus("EXEC", 0.92, 0.80), "EXEC")
+}

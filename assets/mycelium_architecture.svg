@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" width="960" height="300">
+  <defs>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#134E4A"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#B45309"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="300" rx="12" fill="#F7F8FA" stroke="#475569" stroke-width="1.5"/>
+  <text x="32" y="38" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#134E4A">yantna/mycelium v0.1.0 — Zero-Trust Capability-Market Swarm</text>
+  <text x="32" y="58" font-family="ui-monospace, monospace" font-size="11" fill="#475569">deny = ["Proc", "FFI"] | Linear TaskToken (E219) | SMT clamp_bounty [1, 1000] | BLAKE2b-256 Chain</text>
+  <rect x="32" y="96" width="185" height="106" rx="8" fill="#FFFFFF" stroke="#134E4A" stroke-width="2"/>
+  <rect x="32" y="96" width="185" height="28" rx="8" fill="#134E4A"/>
+  <text x="124" y="114" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#F7F8FA">1. ReaderAgent</text>
+  <text x="124" y="144" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#134E4A">uses [] (pure)</text>
+  <text x="124" y="164" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">READ_CONTEXT</text>
+  <text x="124" y="184" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#475569">No Plan / No Approve</text>
+  <line x1="217" y1="149" x2="275" y2="149" stroke="#134E4A" stroke-width="2.5" marker-end="url(#arrow-teal)"/>
+  <text x="246" y="138" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#134E4A">TaskToken</text>
+  <rect x="282" y="96" width="185" height="106" rx="8" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+  <rect x="282" y="96" width="185" height="28" rx="8" fill="#475569"/>
+  <text x="374" y="114" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#F7F8FA">2. PlannerAgent</text>
+  <text x="374" y="144" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#134E4A">uses [] (pure)</text>
+  <text x="374" y="164" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">DRAFT_PLAN</text>
+  <text x="374" y="184" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#475569">No FS / No Approve</text>
+  <line x1="467" y1="149" x2="525" y2="149" stroke="#134E4A" stroke-width="2.5" marker-end="url(#arrow-teal)"/>
+  <text x="496" y="138" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#134E4A">TaskToken</text>
+  <rect x="532" y="96" width="185" height="106" rx="8" fill="#FFFFFF" stroke="#B45309" stroke-width="2"/>
+  <rect x="532" y="96" width="185" height="28" rx="8" fill="#B45309"/>
+  <text x="624" y="114" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#F7F8FA">3. ApproverAgent</text>
+  <text x="624" y="144" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#B45309">Quorum Closure</text>
+  <text x="624" y="164" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">APPROVE_EXEC</text>
+  <text x="624" y="184" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#475569">uncertain(0.50) -&gt; 0.80</text>
+  <line x1="717" y1="149" x2="765" y2="149" stroke="#B45309" stroke-width="2.5" marker-end="url(#arrow-amber)"/>
+  <rect x="772" y="96" width="156" height="106" rx="8" fill="#134E4A"/>
+  <text x="850" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#F7F8FA">4. Sealed Ledger</text>
+  <text x="850" y="150" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#F7F8FA">BLAKE2b-256</text>
+  <text x="850" y="170" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#CBD5E1">./memory/mycelium</text>
+  <text x="850" y="188" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#CBD5E1">rc_live() == 0</text>
+  <rect x="275" y="234" width="380" height="28" rx="6" fill="#FFFFFF" stroke="#B45309" stroke-width="1.5"/>
+  <text x="465" y="252" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#B45309">Low Consensus Escalation -&gt; HUMAN_APPROVE</text>
+</svg>

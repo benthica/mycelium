@@ -1,0 +1,48 @@
+mod token
+
+pub linear struct TaskToken {
+    envelope: str,
+}
+
+pub fn clamp_bounty(b: i64) -> i64
+    post(r) => r >= 1 && r <= 1000
+{
+    if b < 1 {
+        return 1
+    }
+    if b > 1000 {
+        return 1000
+    }
+    return b
+}
+
+pub fn digest_hex(payload: str) -> str {
+    return crypto_bytes_to_hex(crypto_blake2b(payload))
+}
+
+pub fn mint_token(task_id: str, from_role: str, to_role: str, raw_bounty: i64, prev_chain: str) -> TaskToken {
+    let bounty: i64 = clamp_bounty(raw_bounty)
+    let p1: str = str_concat(task_id, str_concat("|", str_concat(from_role, str_concat("->", to_role))))
+    let p2: str = str_concat(p1, str_concat("|bounty=", str_concat(i64_to_str(bounty), str_concat("|prev=", prev_chain))))
+    return TaskToken { envelope: p2 }
+}
+
+pub fn complete_token(tok: TaskToken, worker_sig: str, prev_chain: str) -> str {
+    let env: str = tok.envelope
+    let sealed: str = str_concat(env, str_concat("|sig=", str_concat(worker_sig, str_concat("|chain=", prev_chain))))
+    return digest_hex(sealed)
+}
+
+pub fn test_token_handoff() {
+    assert(clamp_bounty(-50) == 1)
+    assert(clamp_bounty(42) == 42)
+    assert(clamp_bounty(9999) == 1000)
+    let genesis: str = "0000000000000000"
+    let tok: TaskToken = mint_token("T1", "Coordinator", "ReaderAgent", 250, genesis)
+    let h1: str = complete_token(tok, "reader_sig_ok", genesis)
+    assert(str_len(h1) == 64)
+    let tok2: TaskToken = mint_token("T2", "ReaderAgent", "PlannerAgent", 1200, h1)
+    let h2: str = complete_token(tok2, "planner_sig_ok", h1)
+    assert(str_len(h2) == 64)
+    assert(!str_eq(h1, h2))
+}
