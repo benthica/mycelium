@@ -9,7 +9,7 @@
     </marker>
   </defs>
   <rect x="0" y="0" width="960" height="300" rx="12" fill="#F7F8FA" stroke="#475569" stroke-width="1.5"/>
-  <text x="32" y="38" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#134E4A">yantna/mycelium v0.1.0 — Zero-Trust Capability-Market Swarm</text>
+  <text x="32" y="38" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#134E4A">benthica/mycelium v0.1.0 — Zero-Trust Capability-Market Swarm</text>
   <text x="32" y="58" font-family="ui-monospace, monospace" font-size="11" fill="#475569">deny = ["Proc", "FFI"] | Linear TaskToken (E219) | SMT clamp_bounty [1, 1000] | BLAKE2b-256 Chain</text>
   <rect x="32" y="96" width="185" height="106" rx="8" fill="#FFFFFF" stroke="#134E4A" stroke-width="2"/>
   <rect x="32" y="96" width="185" height="28" rx="8" fill="#134E4A"/>
