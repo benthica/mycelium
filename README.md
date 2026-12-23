@@ -5,7 +5,7 @@
 <h1 align="center">Mycelium (<code>v0.1.0</code>)</h1>
 
 <p align="center">
-  <strong>Zero-Trust Capability-Market AI Agent Swarm with single-use linear <code>TaskToken</code> handoffs in pure <a href="https://github.com/__ORG_ISURUSNA__/isurus">Isurus</a> (<code>v2.9</code>).</strong>
+  <strong>Zero-Trust Capability-Market AI Agent Swarm with single-use linear <code>TaskToken</code> handoffs in pure <a href="https://github.com/benthica/isurus">Isurus</a> (<code>v2.9</code>).</strong>
 </p>
 
 ## Pure Isurus Architecture
