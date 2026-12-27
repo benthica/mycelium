@@ -4,6 +4,10 @@ import swarm
 import mycelium_svg
 
 fn run_swarm() -> i64 uses [IO, FS.Write("./memory/*")] {
+    print(" ╔╦╗ ╦ ╦ ╔═╗ ╔═╗ ╦   ╦ ╦ ╦ ╔╦╗")
+    print(" ║║║ ╚╦╝ ║   ║╣  ║   ║ ║ ║ ║║║")
+    print(" ╩ ╩  ╩  ╚═╝ ╚═╝ ╩═╝ ╩ ╚═╝ ╩ ╩  v0.1")
+    print(" ────────────────────────────────────")
     print("=== Mycelium v0.1 — Zero-Trust Capability-Market Swarm ===")
     let reader: ReaderAgent = ReaderAgent { node_id: "reader-01" }
     let planner: PlannerAgent = PlannerAgent { node_id: "planner-01" }
