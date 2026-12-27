@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/mycelium_architecture.svg" width="100%" alt="Mycelium — Zero-Trust Capability-Market Swarm">
+  <img src="assets/brand/banner.jpg" width="100%" alt="Mycelium banner">
 </p>
 
 <h1 align="center">Mycelium (<code>v0.1.0</code>)</h1>
@@ -9,6 +9,10 @@
 </p>
 
 ## Pure Isurus Architecture
+
+<p align="center">
+  <img src="assets/mycelium_architecture.svg" width="100%" alt="Mycelium — Zero-Trust Capability-Market Swarm">
+</p>
 
 | Module | Role &amp; Compiler Guarantee |
 | :--- | :--- |
